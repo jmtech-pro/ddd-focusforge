@@ -12,6 +12,7 @@ export interface Settings {
   tint: Tint
   autoReadAloud: boolean
   speechRate: number
+  voiceName: string // '' = best available
   voiceAnswers: boolean
   onDeviceSpeechOnly: boolean
   questionsPerRound: 3 | 5 | 10
@@ -29,6 +30,7 @@ export const DEFAULT_SETTINGS: Settings = {
   tint: 'cream',
   autoReadAloud: true,
   speechRate: 0.9,
+  voiceName: '',
   voiceAnswers: true,
   onDeviceSpeechOnly: true, // high-privacy default
   questionsPerRound: 5,

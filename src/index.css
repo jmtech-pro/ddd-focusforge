@@ -204,3 +204,7 @@ table.data th, table.data td { text-align: left; padding: 6px; border-bottom: 1p
 .small { font-size: 0.85rem; }
 .btn.danger-fill { background: #b3261e; }
 .admin { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+
+.voice-row { margin-top: 0; }
+.voice-row select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; flex: 1; min-width: 0; }
+.voice-tip { color: var(--muted); }

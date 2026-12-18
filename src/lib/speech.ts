@@ -1,22 +1,45 @@
 // Speech helpers built on the browser's own Web Speech API.
 // Read-aloud runs on the device. Voice answers are turned into text and never stored.
 
-let preferredVoice: SpeechSynthesisVoice | null = null
-
-function pickVoice(): SpeechSynthesisVoice | null {
-  if (!('speechSynthesis' in window)) return null
-  if (preferredVoice) return preferredVoice
-  const voices = speechSynthesis.getVoices()
-  preferredVoice =
-    voices.find(v => v.lang.startsWith('en') && v.localService && /natural|neural|samantha|aria|jenny|google us/i.test(v.name)) ??
-    voices.find(v => v.lang.startsWith('en') && v.localService) ??
-    voices.find(v => v.lang.startsWith('en')) ??
-    null
-  return preferredVoice
+// Voice quality ranking. Natural (neural) voices sound far less robotic than the old system voices.
+// Edge's "Online (Natural)" voices and Chrome's Google voices send only the text being read (app
+// content such as a question) to Microsoft or Google to speak it. No child data is sent.
+function voiceScore(v: SpeechSynthesisVoice): number {
+  const n = v.name.toLowerCase()
+  let s = 0
+  if (/natural|neural/.test(n)) s += 100
+  if (/premium|enhanced/.test(n)) s += 80
+  if (/^google/.test(n)) s += 60
+  if (/siri/.test(n)) s += 50
+  if (/aria|jenny|guy|ava|andrew|emma|brian|samantha|ava|zoe|evan/.test(n)) s += 20
+  if (v.lang === 'en-US') s += 10
+  else if (v.lang.startsWith('en')) s += 5
+  if (/david|zira|mark|hazel|george/.test(n) && !/natural/.test(n)) s -= 30 // older robotic Windows voices
+  return s
 }
 
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  speechSynthesis.onvoiceschanged = () => { preferredVoice = null; pickVoice() }
+export function englishVoices(): SpeechSynthesisVoice[] {
+  if (!('speechSynthesis' in window)) return []
+  return speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('en')).sort((a, b) => voiceScore(b) - voiceScore(a))
+}
+
+export function bestVoiceIsRobotic(): boolean {
+  const best = englishVoices()[0]
+  return !best || voiceScore(best) < 50
+}
+
+let chosenVoiceName = ''
+export function setVoiceName(name: string) { chosenVoiceName = name }
+
+function pickVoice(): SpeechSynthesisVoice | null {
+  const voices = englishVoices()
+  return voices.find(v => v.name === chosenVoiceName) ?? voices[0] ?? null
+}
+
+export function onVoicesChanged(cb: () => void) {
+  if (!('speechSynthesis' in window)) return () => {}
+  speechSynthesis.addEventListener('voiceschanged', cb)
+  return () => speechSynthesis.removeEventListener('voiceschanged', cb)
 }
 
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window

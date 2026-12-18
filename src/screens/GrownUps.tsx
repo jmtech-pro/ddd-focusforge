@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PRESETS, type PresetName, type Settings } from '../lib/settings'
 import { emptyProgress, toCsv } from '../lib/progress'
-import { listenSupport, type ListenSupport } from '../lib/speech'
+import { listenSupport, englishVoices, bestVoiceIsRobotic, onVoicesChanged, speak, type ListenSupport } from '../lib/speech'
 import { BeltBadge } from '../components/BeltBadge'
 import { Account } from './Account'
 
@@ -71,6 +71,7 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
           <Choice label="Wide letter and line spacing" k="wideSpacing" options={onOff} />
           <Choice label="Background tint" k="tint" options={[{ value: 'none', label: 'White' }, { value: 'cream', label: 'Cream' }, { value: 'blue', label: 'Blue' }, { value: 'green', label: 'Green' }, { value: 'dark', label: 'Dark' }]} />
           <Choice label="Read questions aloud automatically" k="autoReadAloud" options={onOff} />
+          <VoicePicker />
           <Choice label="Voice speed" k="speechRate" options={[{ value: 0.75, label: 'Slow' }, { value: 0.9, label: 'Medium' }, { value: 1.05, label: 'Fast' }]} />
           <h3>Answering</h3>
           <Choice label="Voice answers (oral responses)" k="voiceAnswers" options={onOff} />
@@ -151,6 +152,36 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
             <li>Clearing the browser's site data erases everything. You can also erase progress on the Progress tab.</li>
           </ul>
         </div>
+      )}
+    </div>
+  )
+}
+
+function VoicePicker() {
+  const { settings, setSettings } = useStore()
+  const [, bump] = useState(0)
+  useEffect(() => onVoicesChanged(() => bump(n => n + 1)), [])
+  const voices = englishVoices()
+  if (voices.length === 0) return null
+  const current = voices.find(v => v.name === settings.voiceName)?.name ?? ''
+  return (
+    <div className="setting">
+      <div className="setting-label">Reading voice
+        <small>Voices marked Natural, Enhanced or Google sound the most human.</small>
+      </div>
+      <div className="row voice-row">
+        <select value={current} onChange={e => setSettings({ ...settings, voiceName: e.target.value })} aria-label="Reading voice">
+          <option value="">Best available ({voices[0].name.replace(/^Microsoft /, '')})</option>
+          {voices.map(v => <option key={v.name} value={v.name}>{v.name.replace(/^Microsoft /, '')}</option>)}
+        </select>
+        <button className="btn ghost small" onClick={() => speak("Hi! I'm your FocusForge reading voice. Let's build some words.", settings.speechRate)}>▶ Test</button>
+      </div>
+      {bestVoiceIsRobotic() && (
+        <small className="voice-tip">
+          This browser only has older voices. For a more natural voice: on Windows, open FocusForge in Microsoft Edge (or Chrome).
+          On iPhone or iPad, go to Settings, Accessibility, Spoken Content, Voices, and download an Enhanced or Premium English voice.
+          On Android, install or update Speech Services by Google.
+        </small>
       )}
     </div>
   )

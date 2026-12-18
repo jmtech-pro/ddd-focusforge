@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { loadSettings, saveSettings, type Settings } from './settings'
 import { loadProgress, saveProgress, type Progress } from './progress'
+import { setVoiceName } from './speech'
 
 export interface Duo { on: boolean; names: [string, string]; turn: 0 | 1; teamScore: number }
 
@@ -38,6 +39,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     r.dataset.spacing = settings.wideSpacing ? 'wide' : 'normal'
     r.dataset.focus = settings.focusView ? 'on' : 'off'
     r.style.setProperty('--text-scale', String(settings.textSize))
+    setVoiceName(settings.voiceName)
   }, [settings])
 
   const setSettings = (s: Settings) => { setSettingsState(s); saveSettings(s) }
