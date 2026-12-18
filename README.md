@@ -2,7 +2,7 @@
 
 **DDD = Dynamic Dyslexia Duo.** FocusForge is a touch-first learning app for kids with ADHD and dyslexia. It builds reading and math skills and treats hyperfocus as a superpower to aim, not a problem to fix.
 
-Prototype v0.1: grades K-8.
+Prototype v0.1: grades K-8. Live at https://focusforge.education
 
 ## What's inside
 

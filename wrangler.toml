@@ -13,7 +13,7 @@ migrations_dir = "migrations"
 # Set once a sending domain is ready, e.g. "FocusForge <updates@yourdomain.com>".
 EMAIL_FROM = ""
 # Public site address used in email links.
-SITE_URL = "https://ddd-focusforge.pages.dev"
+SITE_URL = "https://focusforge.education"
 # Secrets, set in Cloudflare (never in this file):
 #   ADMIN_EMAILS   comma-separated emails allowed to send update emails
 #   RESEND_API_KEY key for the Resend email service
