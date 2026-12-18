@@ -11,7 +11,7 @@ migrations_dir = "migrations"
 
 [vars]
 # Set once a sending domain is ready, e.g. "FocusForge <updates@yourdomain.com>".
-EMAIL_FROM = ""
+EMAIL_FROM = "FocusForge <updates@focusforge.education>"
 # Public site address used in email links.
 SITE_URL = "https://focusforge.education"
 # Secrets, set in Cloudflare (never in this file):
