@@ -13,6 +13,7 @@ Prototype v0.1: grades K-8.
 - **Duo mode**: two players take turns as one team. Built for parent and kid.
 - **Coach**: step-by-step hints on request, like a push-in support teacher.
 - **Grown-ups area** (behind a quick math check): IEP/504-style accommodations, presets, progress by skill, and a CSV export for IEP meetings.
+- **Grown-up accounts** (optional): email and password sign-up and login for parents and teachers (18+), opt-in update emails with one-click unsubscribe, account deletion, and an admin screen to send update emails.
 
 ### Accommodations (Grown-ups → Accommodations)
 
@@ -60,6 +61,28 @@ Note: browsers only allow the microphone on `localhost` or `https://` sites, so 
 | `npm run build` | Builds the site into `dist/` for hosting |
 | `npm run preview` | Serves the built site locally |
 | `npm run lint` | Checks the code |
+
+## Accounts and the API
+
+Accounts run as Cloudflare Pages Functions (`functions/api/`) with a Cloudflare D1 database (`migrations/`). Only grown-ups' email, a PBKDF2-hashed password, role and email preference are stored. Nothing about children is stored on the server.
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /api/signup` | Create a grown-up account (must confirm 18+) |
+| `POST /api/login`, `POST /api/logout` | Sessions use an HttpOnly, Secure cookie |
+| `GET/PATCH/DELETE /api/me` | Current user, email preference, delete account |
+| `GET/POST /api/admin/updates` | Admins only: send an update email to subscribers |
+| `GET/POST /api/unsubscribe?t=` | One-click unsubscribe |
+
+Run the full app with accounts locally:
+
+```bash
+npm run build
+npx wrangler d1 migrations apply ddd-focusforge-db --local
+npx wrangler pages dev dist --binding ADMIN_EMAILS=you@example.com
+```
+
+Update emails need a sending domain plus either a `RESEND_API_KEY` secret or a Cloudflare Email `EMAIL` binding (Workers Paid plan), and `EMAIL_FROM` in `wrangler.toml`. Until then the admin screen shows that sending is not set up.
 
 ## Hosting
 

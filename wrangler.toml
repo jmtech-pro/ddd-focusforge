@@ -1,0 +1,19 @@
+# Cloudflare Pages config. Bindings here apply to the deployed site.
+name = "ddd-focusforge"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ddd-focusforge-db"
+database_id = "0f9d1d54-8cd6-455a-b297-995b401d5a9b"
+migrations_dir = "migrations"
+
+[vars]
+# Set once a sending domain is ready, e.g. "FocusForge <updates@yourdomain.com>".
+EMAIL_FROM = ""
+# Public site address used in email links.
+SITE_URL = "https://ddd-focusforge.pages.dev"
+# Secrets, set in Cloudflare (never in this file):
+#   ADMIN_EMAILS   comma-separated emails allowed to send update emails
+#   RESEND_API_KEY key for the Resend email service

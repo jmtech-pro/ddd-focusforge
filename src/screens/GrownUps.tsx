@@ -4,6 +4,7 @@ import { PRESETS, type PresetName, type Settings } from '../lib/settings'
 import { emptyProgress, toCsv } from '../lib/progress'
 import { listenSupport, type ListenSupport } from '../lib/speech'
 import { BeltBadge } from '../components/BeltBadge'
+import { Account } from './Account'
 
 type Opt<T> = { value: T; label: string }
 
@@ -25,7 +26,7 @@ const onOff: Opt<boolean>[] = [{ value: true, label: 'On' }, { value: false, lab
 
 export function GrownUps({ onHome }: { onHome: () => void }) {
   const { settings, setSettings, progress, updateProgress } = useStore()
-  const [tab, setTab] = useState<'settings' | 'progress' | 'privacy'>('settings')
+  const [tab, setTab] = useState<'settings' | 'progress' | 'account' | 'privacy'>('settings')
   const [support, setSupport] = useState<ListenSupport | null>(null)
   useEffect(() => { listenSupport().then(setSupport) }, [])
 
@@ -52,6 +53,7 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
       <div className="seg tabs">
         <button className={tab === 'settings' ? 'on' : ''} onClick={() => setTab('settings')}>Accommodations</button>
         <button className={tab === 'progress' ? 'on' : ''} onClick={() => setTab('progress')}>Progress</button>
+        <button className={tab === 'account' ? 'on' : ''} onClick={() => setTab('account')}>Account</button>
         <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Privacy</button>
       </div>
 
@@ -134,12 +136,16 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
         </div>
       )}
 
+      {tab === 'account' && <Account />}
+
       {tab === 'privacy' && (
         <div className="card privacy">
           <h3>What FocusForge keeps</h3>
           <ul>
-            <li>Settings and progress are saved in this browser, on this device only.</li>
-            <li>No accounts, names, emails, photos, locations or voice recordings are collected.</li>
+            <li>Settings and kids' progress are saved in this browser, on this device only.</li>
+            <li>Accounts are optional and for grown-ups only. An account stores the grown-up's email, a scrambled (hashed) password, their role, and whether they want update emails. Nothing about the child is stored on our servers.</li>
+            <li>No names, photos, locations or voice recordings of children are collected.</li>
+            <li>Update emails are opt-in, and every email has a one-click unsubscribe link. Deleting the account erases it right away.</li>
             <li>No ads, no trackers, no analytics, no chat, and no links out of the app on learner screens.</li>
             <li>Voice answers are turned into text by the browser and thrown away. With "Speech stays on this device only" on, voice works only where the browser can do it on the device.</li>
             <li>Clearing the browser's site data erases everything. You can also erase progress on the Progress tab.</li>
