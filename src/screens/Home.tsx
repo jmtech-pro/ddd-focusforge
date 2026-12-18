@@ -1,0 +1,64 @@
+import { useStore } from '../lib/store'
+import { BeltBadge } from '../components/BeltBadge'
+import type { Screen } from '../App'
+
+export function Home({ go }: { go: (s: Screen) => void }) {
+  const { progress, duo, setDuo, settings } = useStore()
+  return (
+    <div className="home">
+      <header className="hero-head">
+        <div className="brand">
+          <span className="logo">🔥</span>
+          <div>
+            <h1>FocusForge</h1>
+            <small>by DDD · Dynamic Dyslexia Duo</small>
+          </div>
+        </div>
+        <p className="tagline">Your focus is a superpower. Let's aim it.</p>
+      </header>
+
+      <div className="belts">
+        <BeltBadge xp={progress.xp.reading} label="Reading" />
+        <BeltBadge xp={progress.xp.math} label="Math" />
+      </div>
+
+      <div className="tiles-grid">
+        <button className="big-tile hf" onClick={() => go({ name: 'hf-setup' })}>
+          <span className="emoji">⚡</span>
+          <strong>Hyperfocus quest</strong>
+          <small>Pick what you love and go deep</small>
+        </button>
+        <button className="big-tile read" onClick={() => go({ name: 'reading' })}>
+          <span className="emoji">🧩</span>
+          <strong>Word Builder</strong>
+          <small>Build words from sound tiles</small>
+        </button>
+        <button className="big-tile math" onClick={() => go({ name: 'math' })}>
+          <span className="emoji">🔢</span>
+          <strong>Number Dash</strong>
+          <small>Quick rounds with pictures</small>
+        </button>
+      </div>
+
+      <div className="duo-toggle card">
+        <label className="switch">
+          <input type="checkbox" checked={duo.on} onChange={e => setDuo({ ...duo, on: e.target.checked, turn: 0, teamScore: 0 })} />
+          <span>👥 Duo mode: two players take turns as one team</span>
+        </label>
+        {duo.on && (
+          <div className="duo-names">
+            <input aria-label="Player 1 nickname" value={duo.names[0]} maxLength={14} onChange={e => setDuo({ ...duo, names: [e.target.value, duo.names[1]] })} />
+            <span>+</span>
+            <input aria-label="Player 2 nickname" value={duo.names[1]} maxLength={14} onChange={e => setDuo({ ...duo, names: [duo.names[0], e.target.value] })} />
+          </div>
+        )}
+        {duo.on && <small>Nicknames stay on this device. Use a hero name, not a real name.</small>}
+      </div>
+
+      <footer className="home-foot">
+        <span>Level: grades {settings.gradeBand}</span>
+        <button className="btn ghost" onClick={() => go({ name: 'grownups' })}>🔒 Grown-ups</button>
+      </footer>
+    </div>
+  )
+}

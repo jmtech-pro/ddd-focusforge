@@ -1,0 +1,12 @@
+{
+  "name": "FocusForge by DDD",
+  "short_name": "FocusForge",
+  "description": "Reading and math practice built for kids with ADHD and dyslexia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7ec",
+  "theme_color": "#e0632b",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
