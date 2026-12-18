@@ -14,7 +14,7 @@ function voiceScore(v: SpeechSynthesisVoice): number {
   if (/aria|jenny|guy|ava|andrew|emma|brian|samantha|ava|zoe|evan/.test(n)) s += 20
   if (v.lang === 'en-US') s += 10
   else if (v.lang.startsWith('en')) s += 5
-  if (/david|zira|mark|hazel|george/.test(n) && !/natural/.test(n)) s -= 30 // older robotic Windows voices
+  if (/david|zira|hazel|george/.test(n) && !/natural/.test(n)) s -= 30 // older robotic Windows voices
   return s
 }
 
@@ -31,9 +31,14 @@ export function bestVoiceIsRobotic(): boolean {
 let chosenVoiceName = ''
 export function setVoiceName(name: string) { chosenVoiceName = name }
 
-function pickVoice(): SpeechSynthesisVoice | null {
+// The app's default voice is Mark (Microsoft Mark on Windows) wherever it exists.
+export function defaultVoice(): SpeechSynthesisVoice | null {
   const voices = englishVoices()
-  return voices.find(v => v.name === chosenVoiceName) ?? voices[0] ?? null
+  return voices.find(v => /\bmark\b/i.test(v.name)) ?? voices[0] ?? null
+}
+
+function pickVoice(): SpeechSynthesisVoice | null {
+  return englishVoices().find(v => v.name === chosenVoiceName) ?? defaultVoice()
 }
 
 export function onVoicesChanged(cb: () => void) {

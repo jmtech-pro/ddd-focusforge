@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PRESETS, type PresetName, type Settings } from '../lib/settings'
 import { emptyProgress, toCsv } from '../lib/progress'
-import { listenSupport, englishVoices, bestVoiceIsRobotic, onVoicesChanged, speak, type ListenSupport } from '../lib/speech'
+import { listenSupport, englishVoices, defaultVoice, bestVoiceIsRobotic, onVoicesChanged, speak, type ListenSupport } from '../lib/speech'
 import { BeltBadge } from '../components/BeltBadge'
 import { Account } from './Account'
 
@@ -171,7 +171,7 @@ function VoicePicker() {
       </div>
       <div className="row voice-row">
         <select value={current} onChange={e => setSettings({ ...settings, voiceName: e.target.value })} aria-label="Reading voice">
-          <option value="">Best available ({voices[0].name.replace(/^Microsoft /, '')})</option>
+          <option value="">Default ({(defaultVoice() ?? voices[0]).name.replace(/^Microsoft /, '')})</option>
           {voices.map(v => <option key={v.name} value={v.name}>{v.name.replace(/^Microsoft /, '')}</option>)}
         </select>
         <button className="btn ghost small" onClick={() => speak("Hi! I'm your FocusForge reading voice. Let's build some words.", settings.speechRate)}>▶ Test</button>
