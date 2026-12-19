@@ -13,6 +13,7 @@ Prototype v0.1: grades K-8. Live at https://focusforge.education
 - **Duo mode**: two players take turns as one team. Built for parent and kid.
 - **Coach**: step-by-step hints on request, like a push-in support teacher.
 - **Grown-ups area** (behind a quick math check): IEP/504-style accommodations, presets, progress by skill, and a CSV export for IEP meetings.
+- **Ideas** (Grown-ups → Ideas, or "Suggest an idea" on Home): grown-ups with an account suggest new features, subjects, classes, courses or content (geography, history, civics and more), see the status of their ideas, and vote "Me too" on the public idea board. Admins review ideas and set them to Planned, Building, Done or Not now.
 - **Grown-up accounts** (optional): email and password sign-up and login for parents and teachers (18+), opt-in update emails with one-click unsubscribe, account deletion, and an admin screen to send update emails.
 
 ### Accommodations (Grown-ups → Accommodations)
@@ -73,6 +74,9 @@ Accounts run as Cloudflare Pages Functions (`functions/api/`) with a Cloudflare 
 | `GET/PATCH/DELETE /api/me` | Current user, email preference, delete account |
 | `GET/POST /api/admin/updates` | Admins only: send an update email to subscribers |
 | `GET/POST /api/unsubscribe?t=` | One-click unsubscribe |
+| `GET/POST /api/requests` | Idea board and your own ideas; send an idea (logged in) |
+| `POST/DELETE /api/requests/:id` | Toggle a "Me too" vote; take back your own new idea |
+| `GET/PATCH/DELETE /api/admin/requests` | Admins only: review ideas, set status and public note |
 
 Run the full app with accounts locally:
 

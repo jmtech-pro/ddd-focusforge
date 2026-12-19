@@ -57,7 +57,10 @@ export function Home({ go }: { go: (s: Screen) => void }) {
 
       <footer className="home-foot">
         <span>Level: grades {settings.gradeBand}</span>
-        <button className="btn ghost" onClick={() => go({ name: 'grownups' })}>🔒 Grown-ups</button>
+        <span className="row foot-buttons">
+          <button className="btn ghost" onClick={() => go({ name: 'grownups', tab: 'ideas' })}>💡 Suggest an idea</button>
+          <button className="btn ghost" onClick={() => go({ name: 'grownups' })}>🔒 Grown-ups</button>
+        </span>
       </footer>
     </div>
   )

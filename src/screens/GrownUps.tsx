@@ -5,6 +5,7 @@ import { emptyProgress, toCsv } from '../lib/progress'
 import { listenSupport, englishVoices, defaultVoice, bestVoiceIsRobotic, onVoicesChanged, speak, type ListenSupport } from '../lib/speech'
 import { BeltBadge } from '../components/BeltBadge'
 import { Account } from './Account'
+import { Requests } from './Requests'
 
 type Opt<T> = { value: T; label: string }
 
@@ -24,9 +25,11 @@ function Choice<K extends keyof Settings>({ label, k, options, help }: { label: 
 
 const onOff: Opt<boolean>[] = [{ value: true, label: 'On' }, { value: false, label: 'Off' }]
 
-export function GrownUps({ onHome }: { onHome: () => void }) {
+export type GrownUpsTab = 'settings' | 'progress' | 'ideas' | 'account' | 'privacy'
+
+export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => void; initialTab?: GrownUpsTab }) {
   const { settings, setSettings, progress, updateProgress } = useStore()
-  const [tab, setTab] = useState<'settings' | 'progress' | 'account' | 'privacy'>('settings')
+  const [tab, setTab] = useState<GrownUpsTab>(initialTab)
   const [support, setSupport] = useState<ListenSupport | null>(null)
   useEffect(() => { listenSupport().then(setSupport) }, [])
 
@@ -53,6 +56,7 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
       <div className="seg tabs">
         <button className={tab === 'settings' ? 'on' : ''} onClick={() => setTab('settings')}>Accommodations</button>
         <button className={tab === 'progress' ? 'on' : ''} onClick={() => setTab('progress')}>Progress</button>
+        <button className={tab === 'ideas' ? 'on' : ''} onClick={() => setTab('ideas')}>Ideas</button>
         <button className={tab === 'account' ? 'on' : ''} onClick={() => setTab('account')}>Account</button>
         <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Privacy</button>
       </div>
@@ -137,6 +141,8 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
         </div>
       )}
 
+      {tab === 'ideas' && <Requests onNeedAccount={() => setTab('account')} />}
+
       {tab === 'account' && <Account />}
 
       {tab === 'privacy' && (
@@ -146,6 +152,7 @@ export function GrownUps({ onHome }: { onHome: () => void }) {
             <li>Settings and kids' progress are saved in this browser, on this device only.</li>
             <li>Accounts are optional and for grown-ups only. An account stores the grown-up's email, a scrambled (hashed) password, their role, and whether they want update emails. Nothing about the child is stored on our servers.</li>
             <li>No names, photos, locations or voice recordings of children are collected.</li>
+            <li>Grown-ups with an account can send ideas and vote on them. An idea stores its text and which account sent it. Only the FocusForge team sees who sent it. Ideas on the public board never show a name or email.</li>
             <li>Update emails are opt-in, and every email has a one-click unsubscribe link. Deleting the account erases it right away.</li>
             <li>No ads, no trackers, no analytics, no chat, and no links out of the app on learner screens.</li>
             <li>Voice answers are turned into text by the browser and thrown away. With "Speech stays on this device only" on, voice works only where the browser can do it on the device.</li>

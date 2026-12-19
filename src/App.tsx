@@ -4,7 +4,7 @@ import { stopSpeaking } from './lib/speech'
 import { Home } from './screens/Home'
 import { ReadingPractice, MathPractice } from './screens/Practice'
 import { HyperfocusSetup, HyperfocusRun, HyperfocusReflect, type QuestConfig } from './screens/Hyperfocus'
-import { GrownUps } from './screens/GrownUps'
+import { GrownUps, type GrownUpsTab } from './screens/GrownUps'
 import { ParentGate } from './components/ParentGate'
 import { BreakOverlay } from './components/BreakOverlay'
 
@@ -15,19 +15,19 @@ export type Screen =
   | { name: 'hf-setup' }
   | { name: 'hf-run'; quest: QuestConfig }
   | { name: 'hf-reflect'; quest: QuestConfig; correct: number; minutes: number }
-  | { name: 'grownups' }
+  | { name: 'grownups'; tab?: GrownUpsTab }
 
 function Shell() {
   const { settings } = useStore()
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
-  const [gate, setGate] = useState(false)
+  const [gate, setGate] = useState<Screen | null>(null)
   const [unlocked, setUnlocked] = useState(false)
   const [onBreak, setOnBreak] = useState(false)
   const activeSince = useRef(Date.now())
 
   const go = (s: Screen) => {
     stopSpeaking()
-    if (s.name === 'grownups' && !unlocked) { setGate(true); return }
+    if (s.name === 'grownups' && !unlocked) { setGate(s); return }
     if (s.name !== 'grownups') setUnlocked(false)
     setScreen(s)
   }
@@ -59,9 +59,9 @@ function Shell() {
           <HyperfocusRun quest={screen.quest} onEnd={(correct, minutes) => { activeSince.current = Date.now(); go({ name: 'hf-reflect', quest: screen.quest, correct, minutes }) }} />
         )}
         {screen.name === 'hf-reflect' && <HyperfocusReflect quest={screen.quest} correct={screen.correct} minutes={screen.minutes} onHome={home} />}
-        {screen.name === 'grownups' && <GrownUps onHome={home} />}
+        {screen.name === 'grownups' && <GrownUps key={screen.tab ?? 'settings'} onHome={home} initialTab={screen.tab} />}
       </main>
-      {gate && <ParentGate onCancel={() => setGate(false)} onPass={() => { setGate(false); setUnlocked(true); setScreen({ name: 'grownups' }) }} />}
+      {gate && <ParentGate onCancel={() => setGate(null)} onPass={() => { setScreen(gate); setGate(null); setUnlocked(true) }} />}
       {onBreak && <BreakOverlay onDone={() => { setOnBreak(false); activeSince.current = Date.now() }} />}
     </div>
   )

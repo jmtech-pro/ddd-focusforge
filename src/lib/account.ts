@@ -1,7 +1,7 @@
 // Talks to the grown-up account API (Cloudflare Pages Functions).
 export interface AccountUser { email: string; role: string; emailUpdates: boolean; isAdmin: boolean; createdAt: number }
 
-async function call<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+export async function call<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let res: Response
   try {
     res = await fetch(path, {
