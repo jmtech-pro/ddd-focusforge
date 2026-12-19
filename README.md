@@ -102,3 +102,7 @@ src/
   screens/   Home, Word Builder, Number Dash, Hyperfocus, Grown-ups
 public/      app icon, manifest and offline service worker
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
