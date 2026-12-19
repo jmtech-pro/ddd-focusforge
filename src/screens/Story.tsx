@@ -1,4 +1,6 @@
 // "Our story" for grown-ups: how DDD and FocusForge came about, in Jason's words.
+export const KOFI_URL = 'https://ko-fi.com/ddd_focusforge'
+
 export function Story({ onIdeas }: { onIdeas: () => void }) {
   return (
     <div className="card story">
@@ -32,6 +34,10 @@ export function Story({ onIdeas }: { onIdeas: () => void }) {
         This is a passion project and it's open source. Please feel free to share comments and ideas for the platform.
         Donations are welcome but never required.
       </p>
+      <div className="story-donate">
+        <a className="btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">💛 Donate on Ko-fi</a>
+        <small>Opens Ko-fi in a new tab. FocusForge stays free either way.</small>
+      </div>
       <p>
         I hope this tool can be seen around the globe, especially in US schools, showing that free tools can make learning
         entertaining while helping kids stay focused.
