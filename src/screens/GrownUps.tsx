@@ -6,6 +6,7 @@ import { listenSupport, englishVoices, defaultVoice, bestVoiceIsRobotic, onVoice
 import { BeltBadge } from '../components/BeltBadge'
 import { Account } from './Account'
 import { Requests } from './Requests'
+import { Story } from './Story'
 
 type Opt<T> = { value: T; label: string }
 
@@ -25,7 +26,7 @@ function Choice<K extends keyof Settings>({ label, k, options, help }: { label: 
 
 const onOff: Opt<boolean>[] = [{ value: true, label: 'On' }, { value: false, label: 'Off' }]
 
-export type GrownUpsTab = 'settings' | 'progress' | 'ideas' | 'account' | 'privacy'
+export type GrownUpsTab = 'settings' | 'progress' | 'ideas' | 'account' | 'privacy' | 'story'
 
 export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => void; initialTab?: GrownUpsTab }) {
   const { settings, setSettings, progress, updateProgress } = useStore()
@@ -58,6 +59,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
         <button className={tab === 'progress' ? 'on' : ''} onClick={() => setTab('progress')}>Progress</button>
         <button className={tab === 'ideas' ? 'on' : ''} onClick={() => setTab('ideas')}>Ideas</button>
         <button className={tab === 'account' ? 'on' : ''} onClick={() => setTab('account')}>Account</button>
+        <button className={tab === 'story' ? 'on' : ''} onClick={() => setTab('story')}>Our story</button>
         <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Privacy</button>
       </div>
 
@@ -144,6 +146,8 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
       {tab === 'ideas' && <Requests onNeedAccount={() => setTab('account')} />}
 
       {tab === 'account' && <Account />}
+
+      {tab === 'story' && <Story onIdeas={() => setTab('ideas')} />}
 
       {tab === 'privacy' && (
         <div className="card privacy">

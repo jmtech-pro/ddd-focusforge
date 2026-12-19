@@ -55,6 +55,14 @@ export function Home({ go }: { go: (s: Screen) => void }) {
         {duo.on && <small>Nicknames stay on this device. Use a hero name, not a real name.</small>}
       </div>
 
+      <div className="story-card card">
+        <p>
+          DDD, the Dynamic Dyslexia Duo, is a dad and son who are both dyslexic and ADHD. FocusForge is our free,
+          open-source way to make learning fun in small, focused sprints. Built for kids like us, and shared with everyone.
+        </p>
+        <button className="btn ghost small" onClick={() => go({ name: 'grownups', tab: 'story' })}>📖 Read our story</button>
+      </div>
+
       <footer className="home-foot">
         <span>Level: grades {settings.gradeBand}</span>
         <span className="row foot-buttons">

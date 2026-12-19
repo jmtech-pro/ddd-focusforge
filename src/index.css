@@ -231,3 +231,10 @@ table.data th, table.data td { text-align: left; padding: 6px; border-bottom: 1p
 .btn.vote:disabled { opacity: 0.6; cursor: default; }
 .thanks { color: var(--good); font-weight: 600; margin: 0; }
 .foot-buttons { margin-top: 0; gap: 8px; }
+
+/* Our story */
+.story-card { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.story-card p { margin: 0; line-height: 1.5; }
+.story p { line-height: 1.6; }
+.story-sprints { border-left: 4px solid currentColor; padding: 4px 12px; margin: 12px 0; opacity: 0.95; }
+.story-sprints h4 { margin: 4px 0; }
