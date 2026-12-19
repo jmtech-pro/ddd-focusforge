@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MathProblem } from '../content/math'
+import { speakMath, type MathProblem } from '../content/math'
 import { speak, parseSpokenNumber } from '../lib/speech'
 import { useStore } from '../lib/store'
 import { recordAnswer } from '../lib/progress'
@@ -39,7 +39,7 @@ export function NumberDash({ make, count, onFinish, endless = false }: {
   }, [problem])
 
   const secs = timerSeconds(settings.timer, 20)
-  const spokenPrompt = problem.story ?? problem.prompt.replace('×', 'times').replace('÷', 'divided by').replace('−', 'minus').replace('= ?', 'equals what?').replace(':', ' to ')
+  const spokenPrompt = problem.story ?? speakMath(problem.prompt)
 
   const submit = (value: number) => {
     if (solved || revealed) return
@@ -104,7 +104,7 @@ export function NumberDash({ make, count, onFinish, endless = false }: {
       <div className="card">
         {problem.story && <SpeakText text={problem.story} auto />}
         {!problem.story && <SpeakAuto text={spokenPrompt} rate={settings.speechRate} enabled={settings.autoReadAloud} />}
-        <div className="math-prompt">
+        <div className={`math-prompt ${problem.prompt.length > 16 ? 'long' : ''}`}>
           {problem.prompt}
           {!problem.story && <button className="icon-btn" aria-label="Read aloud" onClick={() => speak(spokenPrompt, settings.speechRate)}>🔊</button>}
         </div>

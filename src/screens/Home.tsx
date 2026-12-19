@@ -20,6 +20,8 @@ export function Home({ go }: { go: (s: Screen) => void }) {
       <div className="belts">
         <BeltBadge xp={progress.xp.reading} label="Reading" />
         <BeltBadge xp={progress.xp.math} label="Math" />
+        <BeltBadge xp={progress.xp.explore} label="Explore" />
+        <BeltBadge xp={progress.xp.writing} label="Writing" />
       </div>
 
       <div className="tiles-grid">
@@ -36,7 +38,17 @@ export function Home({ go }: { go: (s: Screen) => void }) {
         <button className="big-tile math" onClick={() => go({ name: 'math' })}>
           <span className="emoji">🔢</span>
           <strong>Number Dash</strong>
-          <small>Quick rounds with pictures</small>
+          <small>{settings.gradeBand === '9-12' ? 'Algebra, geometry and more' : settings.gradeBand === '6-8' ? 'Pre-algebra, geometry and more' : 'Quick rounds with pictures'}</small>
+        </button>
+        <button className="big-tile explore" onClick={() => go({ name: 'explore' })}>
+          <span className="emoji">🌎</span>
+          <strong>Explore subjects</strong>
+          <small>Science, social studies, arts and more</small>
+        </button>
+        <button className="big-tile writing" onClick={() => go({ name: 'writing' })}>
+          <span className="emoji">✍️</span>
+          <strong>Writing Studio</strong>
+          <small>Write with a mouse, pen or finger</small>
         </button>
       </div>
 

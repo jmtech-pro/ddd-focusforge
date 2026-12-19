@@ -173,6 +173,44 @@ export const LESSONS: Record<GradeBand, Lesson[]> = {
       pool: ['ness', 'ment', 'ly', 'est'],
     },
   ],
+  '9-12': [
+    {
+      skill: 'Advanced roots', title: 'Advanced Latin and Greek roots',
+      teach: 'High school words stack roots. bene means good. mal means bad. cred means believe. chron means time. log means word or study. path means feeling.',
+      example: 'bene fit',
+      items: [
+        { parts: 'bene|fit', clue: 'Something good you get from a choice.' },
+        { parts: 'mal|function', clue: 'When a machine works badly.' },
+        { parts: 'in|cred|ible', clue: 'So amazing it is hard to believe.' },
+        { parts: 'chron|ic', clue: 'Lasting a long time, like a chronic injury.' },
+        { parts: 'chrono|logic|al', clue: 'In time order, first to last.' },
+        { parts: 'em|path|y', clue: 'Feeling what someone else feels.' },
+        { parts: 'dia|logue', clue: 'Words spoken between two or more people.' },
+        { parts: 'cred|ible', clue: 'Believable, like a trusted source.' },
+        { parts: 'sym|path|y', clue: 'Feeling sorry for someone who is hurting.' },
+        { parts: 'mal|ice', clue: 'Wanting to do harm.' },
+      ],
+      pool: ['bio', 'graph', 'tion', 'ous', 'pre'],
+    },
+    {
+      skill: 'Academic words', title: 'Big words for essays and tests',
+      teach: 'Long academic words are just prefix, root and suffix. Find the root first, then add the front and the back. For example, sig nif i cant has four chunks.',
+      example: 'ana lyze',
+      items: [
+        { parts: 'ana|lyze', clue: 'Break something down to understand it.' },
+        { parts: 'hypo|thesis', clue: 'A testable guess in science.' },
+        { parts: 'sig|nif|i|cant', clue: 'Important, or big enough to matter.' },
+        { parts: 'per|spect|ive', clue: 'A point of view.' },
+        { parts: 'evid|ence', clue: 'Facts that prove a point.' },
+        { parts: 'con|clu|sion', clue: 'The ending that sums things up.' },
+        { parts: 'inter|pret', clue: 'Explain what something means.' },
+        { parts: 'sum|mar|ize', clue: 'Say the main points in a short way.' },
+        { parts: 'arg|u|ment', clue: 'A claim backed up with reasons.' },
+        { parts: 'in|fer|ence', clue: 'A smart guess from clues in the text.' },
+      ],
+      pool: ['tion', 'ous', 'pre', 'able', 'dis'],
+    },
+  ],
 }
 
 function shuffle<T>(arr: T[]): T[] {

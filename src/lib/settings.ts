@@ -1,5 +1,8 @@
 // All settings live on this device only (localStorage). Nothing is sent anywhere.
-export type GradeBand = 'K-2' | '3-5' | '6-8'
+export type GradeBand = 'K-2' | '3-5' | '6-8' | '9-12'
+export const GRADE_BANDS: GradeBand[] = ['K-2', '3-5', '6-8', '9-12']
+// True when band is at or above the lowest band a subject or course starts in.
+export const bandAtLeast = (band: GradeBand, min: GradeBand) => GRADE_BANDS.indexOf(band) >= GRADE_BANDS.indexOf(min)
 export type FontChoice = 'lexend' | 'opendyslexic' | 'system'
 export type Tint = 'none' | 'cream' | 'blue' | 'green' | 'dark'
 export type TimerMode = 'off' | 'standard' | '1.5x' | '2x'

@@ -1,8 +1,9 @@
 // Shared rules for feature requests and content suggestions.
 export const KINDS = ['feature', 'subject', 'course', 'content', 'other'] as const
 export const SUBJECTS = [
-  'Reading', 'Writing', 'Spelling', 'Math', 'Science', 'Geography', 'History', 'Civics',
-  'Coding', 'Art and music', 'Languages', 'Life skills', 'Focus and study skills', 'App feature', 'Other',
+  'Reading', 'Writing', 'Spelling', 'Math', 'Pre-algebra', 'Algebra', 'Geometry', 'Science',
+  'Social studies', 'Geography', 'History', 'Civics', 'Coding', 'Art and music', 'Languages',
+  'Life skills', 'Focus and study skills', 'App feature', 'Other',
 ] as const
 export const GRADE_BANDS = ['Any', 'K-2', '3-5', '6-8', '9-12', 'Adults'] as const
 export const STATUSES = ['new', 'planned', 'building', 'done', 'declined'] as const

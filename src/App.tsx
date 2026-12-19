@@ -5,6 +5,8 @@ import { Home } from './screens/Home'
 import { ReadingPractice, MathPractice } from './screens/Practice'
 import { HyperfocusSetup, HyperfocusRun, HyperfocusReflect, type QuestConfig } from './screens/Hyperfocus'
 import { GrownUps, type GrownUpsTab } from './screens/GrownUps'
+import { Explore } from './screens/Explore'
+import { Writing } from './screens/Writing'
 import { ParentGate } from './components/ParentGate'
 import { BreakOverlay } from './components/BreakOverlay'
 
@@ -12,6 +14,8 @@ export type Screen =
   | { name: 'home' }
   | { name: 'reading' }
   | { name: 'math' }
+  | { name: 'explore' }
+  | { name: 'writing' }
   | { name: 'hf-setup' }
   | { name: 'hf-run'; quest: QuestConfig }
   | { name: 'hf-reflect'; quest: QuestConfig; correct: number; minutes: number }
@@ -54,6 +58,8 @@ function Shell() {
         {screen.name === 'home' && <Home go={go} />}
         {screen.name === 'reading' && <ReadingPractice onHome={home} />}
         {screen.name === 'math' && <MathPractice onHome={home} />}
+        {screen.name === 'explore' && <Explore onHome={home} onSuggest={() => go({ name: 'grownups', tab: 'ideas' })} />}
+        {screen.name === 'writing' && <Writing onHome={home} />}
         {screen.name === 'hf-setup' && <HyperfocusSetup onStart={quest => go({ name: 'hf-run', quest })} />}
         {screen.name === 'hf-run' && (
           <HyperfocusRun quest={screen.quest} onEnd={(correct, minutes) => { activeSince.current = Date.now(); go({ name: 'hf-reflect', quest: screen.quest, correct, minutes }) }} />
