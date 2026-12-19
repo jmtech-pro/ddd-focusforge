@@ -1,5 +1,6 @@
 // Progress is stored on this device only. It can be exported as a CSV by a parent.
-export type Area = 'reading' | 'math'
+export type Area = 'reading' | 'math' | 'explore' | 'writing'
+export const AREA_ICON: Record<Area, string> = { reading: '🧩', math: '🔢', explore: '🌎', writing: '✍️' }
 
 export interface SkillStat {
   skill: string
@@ -29,13 +30,17 @@ export interface Progress {
 const KEY = 'ff.progress.v1'
 
 export function emptyProgress(): Progress {
-  return { xp: { reading: 0, math: 0 }, skills: {}, sessions: [] }
+  return { xp: { reading: 0, math: 0, explore: 0, writing: 0 }, skills: {}, sessions: [] }
 }
 
 export function loadProgress(): Progress {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return { ...emptyProgress(), ...JSON.parse(raw) }
+    if (raw) {
+      const saved = JSON.parse(raw)
+      const empty = emptyProgress()
+      return { ...empty, ...saved, xp: { ...empty.xp, ...saved.xp } }
+    }
   } catch { /* ignore */ }
   return emptyProgress()
 }
@@ -58,9 +63,14 @@ export function recordAnswer(
   }
   return {
     ...p,
-    xp: { ...p.xp, [area]: p.xp[area] + (correct ? 1 : 0) },
+    xp: { ...p.xp, [area]: (p.xp[area] ?? 0) + (correct ? 1 : 0) },
     skills: { ...p.skills, [key]: next },
   }
+}
+
+// One finished piece of writing earns one point toward the writing belt.
+export function addXp(p: Progress, area: Area, n = 1): Progress {
+  return { ...p, xp: { ...p.xp, [area]: (p.xp[area] ?? 0) + n } }
 }
 
 export function addSession(p: Progress, s: SessionLog): Progress {

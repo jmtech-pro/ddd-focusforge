@@ -37,7 +37,7 @@ export function Requests({ onNeedAccount }: { onNeedAccount: () => void }) {
     <div className="requests">
       <div className="card">
         <h3>💡 Suggest an idea</h3>
-        <p className="sub">Tell us what FocusForge should do next: a new feature, or a subject, class or course to add, like geography, history or civics.</p>
+        <p className="sub">Tell us what FocusForge should do next: a new feature, or a subject, class, course or lesson to add, for any grade from K to 12.</p>
         {user === undefined && <p>Loading…</p>}
         {user === null && (
           <div className="row">

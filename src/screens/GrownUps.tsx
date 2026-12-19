@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PRESETS, type PresetName, type Settings } from '../lib/settings'
-import { emptyProgress, toCsv } from '../lib/progress'
+import { AREA_ICON, emptyProgress, toCsv } from '../lib/progress'
 import { listenSupport, englishVoices, defaultVoice, bestVoiceIsRobotic, onVoicesChanged, speak, type ListenSupport } from '../lib/speech'
 import { BeltBadge } from '../components/BeltBadge'
 import { Account } from './Account'
@@ -70,7 +70,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
             {(Object.keys(PRESETS) as PresetName[]).map(p => <button key={p} className="btn ghost" onClick={() => applyPreset(p)}>Preset: {p}</button>)}
           </div>
           <h3>Level</h3>
-          <Choice label="Grade band" k="gradeBand" options={[{ value: 'K-2', label: 'K-2' }, { value: '3-5', label: '3-5' }, { value: '6-8', label: '6-8' }]} />
+          <Choice label="Grade band" k="gradeBand" options={[{ value: 'K-2', label: 'K-2' }, { value: '3-5', label: '3-5' }, { value: '6-8', label: '6-8' }, { value: '9-12', label: '9-12' }]} />
           <h3>Reading supports</h3>
           <Choice label="Font" k="font" help="OpenDyslexic and Lexend are designed for easier reading" options={[{ value: 'lexend', label: 'Lexend' }, { value: 'opendyslexic', label: 'OpenDyslexic' }, { value: 'system', label: 'Standard' }]} />
           <Choice label="Text size" k="textSize" options={[{ value: 1, label: 'Normal' }, { value: 1.25, label: 'Large' }, { value: 1.5, label: 'Extra large' }]} />
@@ -101,6 +101,8 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
           <div className="belts">
             <BeltBadge xp={progress.xp.reading} label="Reading" />
             <BeltBadge xp={progress.xp.math} label="Math" />
+            <BeltBadge xp={progress.xp.explore} label="Explore" />
+            <BeltBadge xp={progress.xp.writing} label="Writing" />
           </div>
           <h3>Skills</h3>
           {skills.length === 0 ? <p className="sub">No practice yet.</p> : (
@@ -109,7 +111,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
               <tbody>
                 {skills.map(s => (
                   <tr key={s.area + s.skill}>
-                    <td>{s.area === 'reading' ? '🧩' : '🔢'} {s.skill}</td>
+                    <td>{AREA_ICON[s.area] ?? ''} {s.skill}</td>
                     <td>{s.attempts}</td>
                     <td>{Math.round((100 * s.correct) / s.attempts)}%</td>
                     <td>{s.hints}</td>
@@ -156,6 +158,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
             <li>Settings and kids' progress are saved in this browser, on this device only.</li>
             <li>Accounts are optional and for grown-ups only. An account stores the grown-up's email, a scrambled (hashed) password, their role, and whether they want update emails. Nothing about the child is stored on our servers.</li>
             <li>No names, photos, locations or voice recordings of children are collected.</li>
+            <li>Writing Studio drawings and typed writing stay on this device. Nothing a child writes or draws is sent anywhere. A grown-up can save a picture of it to the device.</li>
             <li>Grown-ups with an account can send ideas and vote on them. An idea stores its text and which account sent it. Only the FocusForge team sees who sent it. Ideas on the public board never show a name or email.</li>
             <li>Update emails are opt-in, and every email has a one-click unsubscribe link. Deleting the account erases it right away.</li>
             <li>No ads, no trackers, no analytics, no chat, and no links out of the app on learner screens. The only outside link is the Ko-fi donate button on the grown-ups Our story tab.</li>
