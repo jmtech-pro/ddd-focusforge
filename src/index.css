@@ -89,7 +89,7 @@ h3 { font-size: 1rem; color: var(--muted); margin-top: 1.2em; }
 .switch input { width: 28px; height: 28px; }
 .duo-names { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
 .duo-names input { flex: 1; min-width: 0; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
-.home-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; color: var(--muted); }
+.home-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 24px; color: var(--muted); }
 
 /* Lists of choices */
 .choice-list { display: grid; gap: 12px; }
@@ -208,3 +208,26 @@ table.data th, table.data td { text-align: left; padding: 6px; border-bottom: 1p
 .voice-row { margin-top: 0; }
 .voice-row select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; flex: 1; min-width: 0; }
 .voice-tip { color: var(--muted); }
+
+/* Ideas and requests */
+.requests { display: flex; flex-direction: column; gap: 16px; }
+.requests textarea, .requests select, .admin select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.requests .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.form-pair { margin-top: 0; align-items: flex-start; }
+.form-pair label { flex: 1 1 200px; }
+.idea-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.idea { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.admin-idea { flex-direction: column; align-items: stretch; }
+.idea-main { flex: 1 1 260px; min-width: 0; }
+.idea-head { display: flex; flex-direction: column; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+.chip.status-planned { border-color: var(--reading); }
+.chip.status-building { border-color: var(--accent); }
+.chip.status-done { border-color: var(--good); }
+.idea-details { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.idea-note { margin: 6px 0 0; color: var(--muted); font-style: italic; }
+.btn.vote.on { border-color: var(--accent); background: var(--soft); }
+.btn.vote:disabled { opacity: 0.6; cursor: default; }
+.thanks { color: var(--good); font-weight: 600; margin: 0; }
+.foot-buttons { margin-top: 0; gap: 8px; }

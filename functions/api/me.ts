@@ -24,7 +24,11 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   if (bad) return errorJson(bad)
   const s = await currentUser(env, request)
   if (!s) return errorJson('Please log in.', 401)
+  // Ideas that made the board stay, with no link to the account. Everything else tied to the account is erased.
   await env.DB.batch([
+    env.DB.prepare('DELETE FROM request_votes WHERE user_id = ?').bind(s.user.id),
+    env.DB.prepare("DELETE FROM requests WHERE user_id = ? AND status IN ('new', 'declined')").bind(s.user.id),
+    env.DB.prepare('UPDATE requests SET user_id = NULL WHERE user_id = ?').bind(s.user.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(s.user.id),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(s.user.id),
   ])
