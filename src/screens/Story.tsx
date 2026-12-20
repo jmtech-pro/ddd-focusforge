@@ -31,7 +31,7 @@ export function Story({ onIdeas }: { onIdeas: () => void }) {
       </div>
 
       <p>
-        This is a passion project and it's open source. Please feel free to share comments and ideas for the platform.
+        This is a passion project. Please feel free to share comments and ideas for the platform.
         Donations are welcome but never required.
       </p>
       <div className="story-donate">
