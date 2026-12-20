@@ -283,3 +283,23 @@ table.data th, table.data td { text-align: left; padding: 6px; border-bottom: 1p
 .plan-list input, .type-box textarea { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
 .type-box { margin-top: 10px; }
 .type-box textarea { line-height: var(--leading); resize: vertical; }
+
+/* Dyslexic superstars */
+.big-tile.famous { background: #9a6b00; }
+.field-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip-btn { border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; font-weight: 600; }
+.chip-btn.on { border-color: #b8860b; background: #fff1c7; color: #1f2430; }
+.famous-tile { border-color: #b8860b; }
+.famous-tile .chip { margin-top: auto; }
+.small-print { font-size: 0.85rem; }
+.mode-tabs { margin-top: 4px; }
+.read-along { margin: 8px 0; }
+.read-line { font-size: 1.3rem; margin: 0.4em 0; line-height: 2; }
+.word-btn { border: none; background: transparent; font: inherit; letter-spacing: inherit; padding: 0 3px; }
+.word-btn:hover, .word-btn:focus-visible { background: #fff1c7; color: #1f2430; outline: none; }
+.word.heard { background: #cdeed8; color: #1f2430; }
+.word.missed { background: #ffe1d6; color: #1f2430; text-decoration: underline dotted; }
+.steps-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.step-dot { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); cursor: pointer; font-weight: 700; }
+.step-dot.on { border-color: var(--accent); }
+.step-dot.done { background: var(--good); color: #fff; border-color: var(--good); }
