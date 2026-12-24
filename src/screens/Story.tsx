@@ -21,27 +21,13 @@ export function Story({ onIdeas }: { onIdeas: () => void }) {
       <p>
         The name FocusForge is about making learning fun while keeping our focus as we learn.
       </p>
-
-      <div className="story-sprints">
-        <h4>⚡ Small sprints, not long runs</h4>
-        <p>
-          I find that learning in small sprints works better than long runs and helps keep us on task.
-          That's why FocusForge uses short rounds, hyperfocus quests with a set length, and movement breaks.
-        </p>
-      </div>
-
       <p>
-        This is a passion project. Please feel free to share comments and ideas for the platform.
-        Donations are welcome but never required.
+        FocusForge is a free way to make learning fun in small, focused sprints. Built for kids and adults like us, and shared with everyone.
       </p>
       <div className="story-donate">
         <a className="btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">💛 Donate on Ko-fi</a>
         <small>Opens Ko-fi in a new tab. FocusForge stays free either way.</small>
       </div>
-      <p>
-        I hope this tool can be seen around the globe, especially in US schools, showing that free tools can make learning
-        entertaining while helping kids stay focused.
-      </p>
 
       <div className="row">
         <button className="btn" onClick={onIdeas}>💡 Share an idea</button>
