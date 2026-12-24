@@ -74,6 +74,7 @@ export function Home({ go }: { go: (s: Screen) => void }) {
 
       <div className="story-card card">
         <button className="btn ghost small" onClick={() => go({ name: 'grownups', tab: 'story' })}>📖 Read our story</button>
+        <p className="grade-tip">You can change grade level under 🔒 Grown-ups.</p>
       </div>
 
       <footer className="home-foot">
