@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { accountApi, type AccountUser } from '../lib/account'
+import { renderUpdateEmail } from '../lib/emailTemplate'
 
 export function Account() {
   const [user, setUser] = useState<AccountUser | null | undefined>(undefined)
@@ -122,6 +123,7 @@ function AdminUpdates() {
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirmSend, setConfirmSend] = useState(false)
+  const [preview, setPreview] = useState(false)
   const load = () => accountApi.adminStatus().then(setStatus).catch(e => setNote(e.message))
   useEffect(() => { load() }, [])
 
@@ -142,11 +144,20 @@ function AdminUpdates() {
       <label>Subject<input value={subject} maxLength={150} onChange={e => setSubject(e.target.value)} /></label>
       <label>Message<textarea rows={6} value={body} onChange={e => setBody(e.target.value)} /></label>
       <div className="row wrap">
+        <button className="btn ghost" disabled={!subject || !body} onClick={() => setPreview(p => !p)}>{preview ? 'Hide preview' : '👀 Preview'}</button>
         <button className="btn ghost" disabled={busy || !subject || !body || !status?.emailReady} onClick={() => send(true)}>Send me a test</button>
         {!confirmSend
           ? <button className="btn primary" disabled={busy || !subject || !body || !status?.emailReady} onClick={() => setConfirmSend(true)}>Send to subscribers</button>
           : <button className="btn primary" disabled={busy} onClick={() => send(false)}>Confirm: send to {status?.subscribers} people</button>}
       </div>
+      {preview && subject && body && (
+        <iframe
+          className="email-preview"
+          title="Email preview"
+          sandbox=""
+          srcDoc={renderUpdateEmail({ subject, body, siteUrl: window.location.origin, unsubscribeUrl: `${window.location.origin}/api/unsubscribe?t=preview` }).html}
+        />
+      )}
       {note && <p className="sub">{note}</p>}
       {status && status.past.length > 0 && (
         <table className="data">

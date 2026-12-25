@@ -1,3 +1,4 @@
+import { renderUpdateEmail } from '../../../src/lib/emailTemplate'
 import { currentUser, errorJson, isAdmin, json, randomToken, sameOriginJson, type Env } from '../../_lib/auth'
 
 // Admin only. GET: email setup status, subscriber count and past updates. POST: send an update email to subscribers.
@@ -38,11 +39,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const messages = rows.map(r => {
     const unsub = `${site}/api/unsubscribe?t=${encodeURIComponent(r.unsub_token)}`
+    const email = renderUpdateEmail({ subject, body: text, siteUrl: site, unsubscribeUrl: unsub })
     return {
       from: env.EMAIL_FROM!,
       to: r.email,
       subject,
-      text: `${text}\n\nOpen FocusForge: ${site}\n\nYou get this because you asked for FocusForge update emails. Unsubscribe: ${unsub}`,
+      text: email.text,
+      html: email.html,
       headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     }
   })
