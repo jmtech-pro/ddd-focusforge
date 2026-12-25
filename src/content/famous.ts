@@ -1,4 +1,4 @@
-// Famous dyslexic thinkers: 19 people from history and today.
+// Famous dyslexic thinkers: 20 people from history and today.
 // Everyone here has said in public that they are dyslexic (or, for people who have died, it is
 // in their own words or their life story). We leave out the "maybe" names you often see on
 // lists, such as Einstein or Leonardo da Vinci, because there is no proof they were dyslexic.
@@ -36,6 +36,11 @@ export const FAMOUS: FamousPerson[] = [
     id: 'rello', name: 'Luz Rello', field: 'AI', emoji: '🤖',
     oneLine: 'Uses AI to spot dyslexia early',
     story: 'Luz Rello is a computer scientist from Spain who is dyslexic. She failed classes as a kid, but she did not give up. She built a game that uses artificial intelligence to find kids who may have dyslexia. Now kids can get help sooner, so they do not feel lost like she did.',
+  },
+  {
+    id: 'karp', name: 'Alex Karp', field: 'AI', emoji: '🧠',
+    oneLine: 'Leads Palantir, an AI and data company',
+    story: 'Alex Karp is dyslexic, and he says school was a real struggle for him. He believes dyslexia taught him to think in his own way instead of following the crowd. He went on to study big ideas in college and helped start Palantir. Palantir builds AI software that helps people make sense of huge amounts of information.',
   },
   {
     id: 'schwab', name: 'Charles Schwab', field: 'Business', emoji: '📈',

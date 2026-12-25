@@ -5,7 +5,7 @@ import { addSession, addXp } from '../lib/progress'
 import { SpeakText } from '../components/SpeakText'
 import { ReadAlong } from '../components/ReadAlong'
 
-// Dyslexic superstars: 19 people from history and today who are dyslexic.
+// Dyslexic superstars: 20 people from history and today who are dyslexic.
 // Tap a person to hear their story, tap any word to hear it, then read it out loud yourself.
 export function Famous() {
   const [field, setField] = useState<FamousField | 'All'>('All')
