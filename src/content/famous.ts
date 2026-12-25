@@ -1,4 +1,4 @@
-// Famous dyslexic thinkers: 20 people from history and today.
+// Famous dyslexic thinkers: 19 people from history and today.
 // Everyone here has said in public that they are dyslexic (or, for people who have died, it is
 // in their own words or their life story). We leave out the "maybe" names you often see on
 // lists, such as Einstein or Leonardo da Vinci, because there is no proof they were dyslexic.
@@ -23,9 +23,9 @@ export const FIELD_EMOJI: Record<FamousField, string> = {
 
 export const FAMOUS: FamousPerson[] = [
   {
-    id: 'chambers', name: 'John Chambers', field: 'Technology', emoji: '💻',
-    oneLine: 'Led Cisco, a company that helps run the internet',
-    story: 'John Chambers had a hard time reading as a kid. A reading teacher helped him see that his brain just worked in a different way. He grew up to lead Cisco for twenty years. Cisco makes the gear that carries the internet around the world.',
+    id: 'branson', name: 'Richard Branson', field: 'Business', emoji: '🚀',
+    oneLine: 'Started Virgin, from music to space flights',
+    story: 'Richard Branson struggled in school and left at sixteen. He started a magazine, then a music shop, then an airline. His company Virgin has even flown people to the edge of space. He calls dyslexic thinking a superpower and says AI tools are a great match for it.',
   },
   {
     id: 'mccaw', name: 'Craig McCaw', field: 'Technology', emoji: '📱',
@@ -36,11 +36,6 @@ export const FAMOUS: FamousPerson[] = [
     id: 'rello', name: 'Luz Rello', field: 'AI', emoji: '🤖',
     oneLine: 'Uses AI to spot dyslexia early',
     story: 'Luz Rello is a computer scientist from Spain who is dyslexic. She failed classes as a kid, but she did not give up. She built a game that uses artificial intelligence to find kids who may have dyslexia. Now kids can get help sooner, so they do not feel lost like she did.',
-  },
-  {
-    id: 'branson', name: 'Richard Branson', field: 'Business', emoji: '🚀',
-    oneLine: 'Started Virgin, from music to space flights',
-    story: 'Richard Branson struggled in school and left at sixteen. He started a magazine, then a music shop, then an airline. His company Virgin has even flown people to the edge of space. He calls dyslexic thinking a superpower and says AI tools are a great match for it.',
   },
   {
     id: 'schwab', name: 'Charles Schwab', field: 'Business', emoji: '📈',
