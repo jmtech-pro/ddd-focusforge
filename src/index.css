@@ -239,8 +239,6 @@ table.data th, table.data td { text-align: left; padding: 6px; border-bottom: 1p
 .story p { line-height: 1.6; }
 .story-sprints { border-left: 4px solid currentColor; padding: 4px 12px; margin: 12px 0; opacity: 0.95; }
 .story-sprints h4 { margin: 4px 0; }
-.story-donate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 12px; }
-.story-donate a.btn { text-decoration: none; }
 
 /* Grades 9-12 math */
 .math-prompt.long { font-size: 1.6rem; flex-wrap: wrap; }

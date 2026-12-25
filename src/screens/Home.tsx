@@ -87,7 +87,6 @@ export function Home({ go }: { go: (s: Screen) => void }) {
         <span className="row foot-buttons">
           <button className="btn ghost" onClick={() => go({ name: 'grownups', tab: 'ideas' })}>💡 Suggest an idea</button>
           <button className="btn ghost" onClick={() => go({ name: 'grownups' })}>🔒 Grown-ups</button>
-          <button className="btn ghost" onClick={() => go({ name: 'grownups', tab: 'story' })}>💛 Donate</button>
         </span>
       </footer>
     </div>

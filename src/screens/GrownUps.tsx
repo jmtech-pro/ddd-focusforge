@@ -162,7 +162,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
             <li>Writing Studio drawings and typed writing stay on this device. Nothing a child writes or draws is sent anywhere. A grown-up can save a picture of it to the device.</li>
             <li>Grown-ups with an account can send ideas and vote on them. An idea stores its text and which account sent it. Only the FocusForge team sees who sent it. Ideas on the public board never show a name or email.</li>
             <li>Update emails are opt-in, and every email has a one-click unsubscribe link. Deleting the account erases it right away.</li>
-            <li>No ads, no trackers, no analytics, no chat, and no links out of the app on learner screens. The only outside link is the Ko-fi donate button on the grown-ups Our story tab.</li>
+            <li>No ads, no trackers, no analytics, no chat, and and no links out of the app on learner screens.</li>
             <li>Voice answers are turned into text by the browser and thrown away. With "Speech stays on this device only" on, voice works only where the browser can do it on the device.</li>
             <li>Clearing the browser's site data erases everything. You can also erase progress on the Progress tab.</li>
           </ul>
