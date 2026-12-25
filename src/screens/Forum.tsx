@@ -129,6 +129,10 @@ function PostForm({ defaultArea, onDone }: { defaultArea: Area; onDone: (status:
   const [body, setBody] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [nick, setNick] = useState('')
+  const [savedNick, setSavedNick] = useState<string | null>(null)
+  const [isAdmin, setIsAdmin] = useState(false)
+  useEffect(() => { forumApi.me().then(r => { setSavedNick(r.nickname); setNick(r.nickname ?? ''); setIsAdmin(r.isAdmin) }).catch(() => undefined) }, [])
   const placeholder = kind === 'tool'
     ? 'Which tool do you use now? What works, what does not, and how does it fit (or not fit) the science of reading?'
     : kind === 'tip' ? 'What do you do in class that really helps? Who is it for?'
@@ -138,7 +142,11 @@ function PostForm({ defaultArea, onDone }: { defaultArea: Area; onDone: (status:
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError(''); setBusy(true)
-    try { const r = await forumApi.create({ area, kind, subject, gradeBand, title, body }); onDone(r.status) }
+    try {
+      if (!isAdmin && nick.trim() !== (savedNick ?? '')) { const n = await forumApi.setNickname(nick.trim()); setSavedNick(n.nickname) }
+      const r = await forumApi.create({ area, kind, subject, gradeBand, title, body })
+      onDone(r.status)
+    }
     catch (err) { setError((err as Error).message) }
     finally { setBusy(false) }
   }
@@ -158,6 +166,16 @@ function PostForm({ defaultArea, onDone }: { defaultArea: Area; onDone: (status:
           <select value={gradeBand} onChange={e => setGradeBand(e.target.value)}>{GRADE_BANDS.map(g => <option key={g} value={g}>{g}</option>)}</select>
         </label>
       </div>
+      {isAdmin
+        ? <p className="sub small">Posting as <strong>🛡️ FocusForge admin</strong>.</p>
+        : (
+          <label>Your nickname <small>(shows on your posts; not your real name)</small>
+            <span className="row" style={{ marginTop: 0, flexWrap: 'nowrap' }}>
+              <input required minLength={3} maxLength={20} value={nick} placeholder="Like Phonics Fan 7" onChange={e => setNick(e.target.value)} />
+              <button type="button" className="btn ghost small" onClick={() => setNick(randomNick())}>🎲</button>
+            </span>
+          </label>
+        )}
       <label>Title<input required maxLength={140} value={title} onChange={e => setTitle(e.target.value)} /></label>
       <label>Your post<textarea required rows={6} maxLength={4000} placeholder={placeholder} value={body} onChange={e => setBody(e.target.value)} /></label>
       <p className="sub small">Please don't include student names or anything that identifies a child.</p>
@@ -219,6 +237,7 @@ function PostView({ id, user, onBack, onNeedAccount }: { id: string; user: Accou
             </li>
           ))}
         </ul>
+        {post.status === 'live' && user && <NicknameBox />}
         {post.status === 'live' && (user ? (
           <form className="form" onSubmit={async e => {
             e.preventDefault(); setBusy(true)
@@ -275,6 +294,7 @@ function ForumAdmin({ onChanged }: { onChanged: () => void }) {
 }
 
 const NICK_IDEAS = ['Phonics Fan', 'Reading Rocket', 'Math Coach', 'Sound Sleuth', 'Fluency Fox', 'Word Wizard', 'Number Ninja', 'Story Starter']
+const randomNick = () => `${NICK_IDEAS[Math.floor(Math.random() * NICK_IDEAS.length)]} ${Math.floor(Math.random() * 90) + 10}`
 
 function NicknameBox() {
   const [nick, setNick] = useState<string | null | undefined>(undefined)
@@ -286,7 +306,7 @@ function NicknameBox() {
   useEffect(() => { forumApi.me().then(r => { setNick(r.nickname); setAdmin(r.isAdmin) }).catch(() => setNick(null)) }, [])
   if (nick === undefined) return null
   if (admin) return <p className="sub small nick-line">Your posts and replies show as <strong>🛡️ FocusForge admin</strong>.</p>
-  const suggest = () => setValue(`${NICK_IDEAS[Math.floor(Math.random() * NICK_IDEAS.length)]} ${Math.floor(Math.random() * 90) + 10}`)
+  const suggest = () => setValue(randomNick())
   const save = async (e: FormEvent) => {
     e.preventDefault(); setError(''); setBusy(true)
     try { const r = await forumApi.setNickname(value); setNick(r.nickname); setEditing(false) }
@@ -295,7 +315,7 @@ function NicknameBox() {
   }
   if (!editing) {
     return (
-      <p className="sub small nick-line">
+      <p className={`small nick-line${nick ? ' sub' : ' nick-missing'}`}>
         {nick ? <>Your forum nickname: <strong>{nick}</strong>. </> : <>Pick a forum nickname so others can tell who's who (not your real name). </>}
         <button className="link-btn inline" onClick={() => { setValue(nick ?? ''); setEditing(true) }}>{nick ? 'Change' : 'Pick a nickname'}</button>
       </p>
