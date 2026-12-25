@@ -24,7 +24,7 @@ export function Story({ onIdeas }: { onIdeas: () => void }) {
         FocusForge is a passion project, a free way to make learning fun in small, focused sprints. Built for kids and adults like us and shared with everyone.
       </p>
       <div className="story-donate">
-        <a className="btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">💛 Donate on Ko-fi</a>
+        <a className="btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">💛 Donate</a>
         <small>Opens Ko-fi in a new tab. FocusForge stays free either way.</small>
       </div>
 
