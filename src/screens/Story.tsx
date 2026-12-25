@@ -25,7 +25,7 @@ export function Story({ onIdeas }: { onIdeas: () => void }) {
       </p>
       <div className="story-donate">
         <a className="btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">💛 Donate</a>
-        <small>Opens Ko-fi in a new tab. FocusForge stays free either way.</small>
+        <small>Open in a new tab. FocusForge stays free either way.</small>
       </div>
 
       <div className="row">
