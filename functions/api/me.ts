@@ -25,6 +25,14 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   if (bad) return errorJson(bad)
   const s = await currentUser(env, request)
   if (!s) return errorJson('Please log in.', 401)
+  // Forum posts and replies stay but lose any link to the account; votes and reports are erased.
+  // (Wrapped on its own so account deletion still works before the forum tables exist.)
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM forum_votes WHERE user_id = ?').bind(s.user.id),
+    env.DB.prepare('DELETE FROM forum_reports WHERE user_id = ?').bind(s.user.id),
+    env.DB.prepare('UPDATE forum_posts SET user_id = NULL WHERE user_id = ?').bind(s.user.id),
+    env.DB.prepare('UPDATE forum_replies SET user_id = NULL WHERE user_id = ?').bind(s.user.id),
+  ]).catch(() => undefined)
   // Ideas that made the board stay, with no link to the account. Everything else tied to the account is erased.
   await env.DB.batch([
     env.DB.prepare('DELETE FROM request_votes WHERE user_id = ?').bind(s.user.id),

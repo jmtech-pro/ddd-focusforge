@@ -8,6 +8,7 @@ export interface Env {
   PBKDF2_ITER?: string
   GOOGLE_CLIENT_ID?: string
   GOOGLE_CLIENT_SECRET?: string
+  FORUM_APPROVAL?: string // '1' = new forum posts wait for the admin
   EMAIL?: { send: (msg: { from: string; to: string; subject: string; text: string; html?: string; headers?: Record<string, string> }) => Promise<unknown> }
 }
 

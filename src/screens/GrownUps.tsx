@@ -1,3 +1,4 @@
+import { Forum } from './Forum'
 import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PRESETS, type PresetName, type Settings } from '../lib/settings'
@@ -26,7 +27,7 @@ function Choice<K extends keyof Settings>({ label, k, options, help }: { label: 
 
 const onOff: Opt<boolean>[] = [{ value: true, label: 'On' }, { value: false, label: 'Off' }]
 
-export type GrownUpsTab = 'settings' | 'progress' | 'ideas' | 'account' | 'privacy' | 'story'
+export type GrownUpsTab = 'settings' | 'progress' | 'ideas' | 'forum' | 'account' | 'privacy' | 'story'
 
 export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => void; initialTab?: GrownUpsTab }) {
   const { settings, setSettings, progress, updateProgress } = useStore()
@@ -58,6 +59,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
         <button className={tab === 'settings' ? 'on' : ''} onClick={() => setTab('settings')}>Accommodations</button>
         <button className={tab === 'progress' ? 'on' : ''} onClick={() => setTab('progress')}>Progress</button>
         <button className={tab === 'ideas' ? 'on' : ''} onClick={() => setTab('ideas')}>Ideas</button>
+        <button className={tab === 'forum' ? 'on' : ''} onClick={() => setTab('forum')}>Teacher forum</button>
         <button className={tab === 'account' ? 'on' : ''} onClick={() => setTab('account')}>Account</button>
         <button className={tab === 'story' ? 'on' : ''} onClick={() => setTab('story')}>Our story</button>
         <button className={tab === 'privacy' ? 'on' : ''} onClick={() => setTab('privacy')}>Privacy</button>
@@ -146,6 +148,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
       )}
 
       {tab === 'ideas' && <Requests onNeedAccount={() => setTab('account')} />}
+      {tab === 'forum' && <Forum onNeedAccount={() => setTab('account')} />}
 
       {tab === 'account' && <Account />}
 
@@ -160,6 +163,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
             <li>If a grown-up uses Continue with Google, FocusForge asks Google only for their email address. No contacts, files or profile details.</li>
             <li>No names, photos, locations or voice recordings of children are collected.</li>
             <li>Writing Studio drawings and typed writing stay on this device. Nothing a child writes or draws is sent anywhere. A grown-up can save a picture of it to the device.</li>
+            <li>Grown-ups with an account can post in the Teacher forum. Posts show only the poster's role (teacher, parent or grown-up), never a name or email. Please never post student names.</li>
             <li>Grown-ups with an account can send ideas and vote on them. An idea stores its text and which account sent it. Only the FocusForge team sees who sent it. Ideas on the public board never show a name or email.</li>
             <li>Update emails are opt-in, and every email has a one-click unsubscribe link. Deleting the account erases it right away.</li>
             <li>No ads, no trackers, no analytics, no chat, and and no links out of the app on learner screens.</li>
