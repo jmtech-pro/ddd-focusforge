@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { accountApi, type AccountUser } from '../lib/account'
 import {
-  AREAS, GRADE_BANDS, KINDS, PILLARS, ROLE_LABEL, SUBJECTS, areaInfo, forumApi, kindLabel,
+  AREAS, GRADE_BANDS, KINDS, PILLARS, SUBJECTS, areaInfo, authorLabel, forumApi, kindLabel,
   type AdminForum, type Area, type ForumPost, type ForumReply, type Kind,
 } from '../lib/forum'
 
@@ -40,7 +40,7 @@ function ForumHome({ user, onOpen, onNeedAccount }: { user: AccountUser | null |
         </p>
         <p className="sub">
           FocusForge follows the science of reading: explicit, step-by-step teaching of the five pillars below. Math has a partner skill for each.
-          Posts show your role (teacher, parent or grown-up), never your name or email.
+          Posts show your role (teacher, parent or grown-up) and a nickname you pick, never your real name or email.
         </p>
         <button className="link-btn" onClick={() => setShowChart(v => !v)}>{showChart ? 'Hide the pillars chart' : 'Show the pillars chart'}</button>
       </div>
@@ -56,6 +56,7 @@ function ForumHome({ user, onOpen, onNeedAccount }: { user: AccountUser | null |
             <button className="btn primary" onClick={onNeedAccount}>Log in to post</button>
           ) : null}
         </div>
+        {user && <NicknameBox />}
         {writing && user && <PostForm defaultArea={(area || 'tools') as Area} onDone={st => { setWriting(false); load(); if (st === 'pending') setError('Thanks! Your post will show after a quick review.') }} />}
 
         <div className="forum-filters">
@@ -79,7 +80,7 @@ function ForumHome({ user, onOpen, onNeedAccount }: { user: AccountUser | null |
                   <span className="forum-meta">{areaInfo(p.area).emoji} {areaInfo(p.area).label} · {kindLabel(p.kind)}{p.status === 'pending' ? ' · ⏳ waiting for review' : ''}</span>
                   <strong>{p.title}</strong>
                   <span className="forum-snippet">{p.body.length > 160 ? `${p.body.slice(0, 160)}…` : p.body}</span>
-                  <span className="forum-meta">{ROLE_LABEL[p.role] ?? ROLE_LABEL.other} · {p.grade_band === 'Any' ? 'Any grade' : `Grades ${p.grade_band}`} · {when(p.created_at)} · 👍 {p.votes} · 💬 {p.replies ?? 0}</span>
+                  <span className="forum-meta">{authorLabel(p)} · {p.grade_band === 'Any' ? 'Any grade' : `Grades ${p.grade_band}`} · {when(p.created_at)} · 👍 {p.votes} · 💬 {p.replies ?? 0}</span>
                 </button>
               </li>
             ))}
@@ -193,7 +194,7 @@ function PostView({ id, user, onBack, onNeedAccount }: { id: string; user: Accou
         <p className="forum-meta">{info.emoji} {info.label}{info.math && info.math !== info.label ? ` / ${info.math}` : ''} · {kindLabel(post.kind)} · {SUBJECTS.find(s => s.value === post.subject)?.label}</p>
         <h3>{post.title}</h3>
         <p className="forum-body">{post.body}</p>
-        <p className="forum-meta">{ROLE_LABEL[post.role] ?? ROLE_LABEL.other} · {post.grade_band === 'Any' ? 'Any grade' : `Grades ${post.grade_band}`} · {when(post.created_at)}{post.status === 'pending' ? ' · ⏳ waiting for review' : ''}</p>
+        <p className="forum-meta">{authorLabel(post)} · {post.grade_band === 'Any' ? 'Any grade' : `Grades ${post.grade_band}`} · {when(post.created_at)}{post.status === 'pending' ? ' · ⏳ waiting for review' : ''}</p>
         <div className="row wrap">
           {user && <button className={`btn${post.my_vote ? ' primary' : ' ghost'}`} onClick={() => act(() => forumApi.helpful(post.id))}>👍 Helpful · {post.votes}</button>}
           {user && !post.mine && <button className="link-btn" onClick={() => act(() => forumApi.report(post.id), 'Thanks. We will take a look.')}>Report</button>}
@@ -211,7 +212,7 @@ function PostView({ id, user, onBack, onNeedAccount }: { id: string; user: Accou
             <li key={r.id}>
               <p className="forum-body">{r.body}</p>
               <p className="forum-meta">
-                {ROLE_LABEL[r.role] ?? ROLE_LABEL.other} · {when(r.created_at)}{r.status === 'pending' ? ' · ⏳ waiting for review' : ''}
+                {authorLabel(r)} · {when(r.created_at)}{r.status === 'pending' ? ' · ⏳ waiting for review' : ''}
                 {user && !r.mine && <> · <button className="link-btn" onClick={() => act(() => forumApi.report(post.id, r.id), 'Thanks. We will take a look.')}>Report</button></>}
                 {!!r.mine && <> · <button className="link-btn" onClick={() => act(() => forumApi.remove(post.id, r.id))}>Delete</button></>}
               </p>
@@ -270,5 +271,47 @@ function ForumAdmin({ onChanged }: { onChanged: () => void }) {
         ))}
       </ul>
     </div>
+  )
+}
+
+const NICK_IDEAS = ['Phonics Fan', 'Reading Rocket', 'Math Coach', 'Sound Sleuth', 'Fluency Fox', 'Word Wizard', 'Number Ninja', 'Story Starter']
+
+function NicknameBox() {
+  const [nick, setNick] = useState<string | null | undefined>(undefined)
+  const [admin, setAdmin] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [value, setValue] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { forumApi.me().then(r => { setNick(r.nickname); setAdmin(r.isAdmin) }).catch(() => setNick(null)) }, [])
+  if (nick === undefined) return null
+  if (admin) return <p className="sub small nick-line">Your posts and replies show as <strong>🛡️ FocusForge admin</strong>.</p>
+  const suggest = () => setValue(`${NICK_IDEAS[Math.floor(Math.random() * NICK_IDEAS.length)]} ${Math.floor(Math.random() * 90) + 10}`)
+  const save = async (e: FormEvent) => {
+    e.preventDefault(); setError(''); setBusy(true)
+    try { const r = await forumApi.setNickname(value); setNick(r.nickname); setEditing(false) }
+    catch (err) { setError((err as Error).message) }
+    finally { setBusy(false) }
+  }
+  if (!editing) {
+    return (
+      <p className="sub small nick-line">
+        {nick ? <>Your forum nickname: <strong>{nick}</strong>. </> : <>Pick a forum nickname so others can tell who's who (not your real name). </>}
+        <button className="link-btn inline" onClick={() => { setValue(nick ?? ''); setEditing(true) }}>{nick ? 'Change' : 'Pick a nickname'}</button>
+      </p>
+    )
+  }
+  return (
+    <form className="form nick-form" onSubmit={save}>
+      <label>Forum nickname <small>(3 to 20 characters, not your real name)</small>
+        <input value={value} maxLength={20} onChange={e => setValue(e.target.value)} placeholder="Like Phonics Fan 7" />
+      </label>
+      <div className="row wrap" style={{ marginTop: 0 }}>
+        <button className="btn primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+        <button type="button" className="btn ghost" onClick={suggest}>🎲 Suggest one</button>
+        <button type="button" className="btn ghost" onClick={() => setEditing(false)}>Cancel</button>
+      </div>
+      {error && <p className="form-error" role="alert">{error}</p>}
+    </form>
   )
 }

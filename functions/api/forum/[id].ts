@@ -1,27 +1,29 @@
 import { currentUser, errorJson, isAdmin, json, rateLimited, sameOriginJson, type Env } from '../../_lib/auth'
 import { clean, needsApproval, REPORTS_TO_HIDE } from '../../_lib/forum'
+import { authorize, withNick } from '../../_lib/forumAuthors'
 
 // GET: one post with its replies. POST { action }: reply, helpful (toggle), report, or delete your own post or reply.
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
   const s = await currentUser(env, request)
   const uid = s?.user.id ?? ''
   const id = String(params.id)
-  const post = await env.DB.prepare(
+  const post = await withNick(env, nick => env.DB.prepare(
     `SELECT p.id, p.area, p.subject, p.kind, p.grade_band, p.title, p.body, p.status, p.created_at, COALESCE(u.role, 'other') AS role,
+       u.email AS email, ${nick} AS nickname,
        (SELECT count(*) FROM forum_votes v WHERE v.post_id = p.id) AS votes,
        EXISTS(SELECT 1 FROM forum_votes v WHERE v.post_id = p.id AND v.user_id = ?) AS my_vote,
        (p.user_id = ?) AS mine
      FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id
      WHERE p.id = ? AND (p.status = 'live' OR (p.user_id = ? AND p.status = 'pending'))`,
-  ).bind(uid, uid, id, uid).first()
+  ).bind(uid, uid, id, uid).first<Record<string, unknown>>())
   if (!post) return errorJson('That post is not available.', 404)
-  const replies = await env.DB.prepare(
-    `SELECT r.id, r.body, r.status, r.created_at, COALESCE(u.role, 'other') AS role, (r.user_id = ?) AS mine
+  const replies = await withNick(env, nick => env.DB.prepare(
+    `SELECT r.id, r.body, r.status, r.created_at, COALESCE(u.role, 'other') AS role, u.email AS email, ${nick} AS nickname, (r.user_id = ?) AS mine
      FROM forum_replies r LEFT JOIN users u ON u.id = r.user_id
      WHERE r.post_id = ? AND (r.status = 'live' OR (r.user_id = ? AND r.status = 'pending'))
      ORDER BY r.created_at ASC LIMIT 500`,
-  ).bind(uid, id, uid).all()
-  return json({ post, replies: replies.results, loggedIn: !!s })
+  ).bind(uid, id, uid).all())
+  return json({ post: authorize(env, post), replies: replies.results.map(r => authorize(env, r)), loggedIn: !!s })
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }) => {

@@ -1,4 +1,5 @@
 import { currentUser, errorJson, json, rateLimited, sameOriginJson, type Env } from '../../_lib/auth'
+import { authorize, withNick } from '../../_lib/forumAuthors'
 import { AREAS, needsApproval, parsePost } from '../../_lib/forum'
 
 // GET: forum posts (newest or most helpful, optionally one area). Anyone can read; names and emails are never shown.
@@ -14,9 +15,9 @@ const list: PagesFunction<Env> = async ({ request, env }) => {
   const helpful = q.get('sort') === 'helpful'
   const areaOk = area && (AREAS as readonly string[]).includes(area)
   const uid = s?.user.id ?? ''
-  const rows = await env.DB.prepare(
+  const rows = await withNick(env, nick => env.DB.prepare(
     `SELECT p.id, p.area, p.subject, p.kind, p.grade_band, p.title, p.body, p.status, p.created_at,
-       COALESCE(u.role, 'other') AS role,
+       COALESCE(u.role, 'other') AS role, u.email AS email, ${nick} AS nickname,
        (SELECT count(*) FROM forum_votes v WHERE v.post_id = p.id) AS votes,
        (SELECT count(*) FROM forum_replies r WHERE r.post_id = p.id AND r.status = 'live') AS replies,
        EXISTS(SELECT 1 FROM forum_votes v WHERE v.post_id = p.id AND v.user_id = ?) AS my_vote,
@@ -24,8 +25,8 @@ const list: PagesFunction<Env> = async ({ request, env }) => {
      FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id
      WHERE (p.status = 'live' OR (p.user_id = ? AND p.status = 'pending')) ${areaOk ? 'AND p.area = ?' : ''}
      ORDER BY ${helpful ? 'votes DESC, ' : ''}p.created_at DESC LIMIT 200`,
-  ).bind(uid, uid, uid, ...(areaOk ? [area] : [])).all()
-  return json({ posts: rows.results, loggedIn: !!s })
+  ).bind(uid, uid, uid, ...(areaOk ? [area] : [])).all())
+  return json({ posts: rows.results.map(r => authorize(env, r)), loggedIn: !!s })
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

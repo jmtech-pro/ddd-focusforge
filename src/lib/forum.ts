@@ -35,8 +35,13 @@ export const ROLE_LABEL: Record<string, string> = { teacher: '🍎 Teacher', par
 export interface ForumPost {
   id: string; area: Area; subject: string; kind: Kind; grade_band: string; title: string; body: string
   status: 'live' | 'pending' | 'hidden'; created_at: number; role: string; votes: number; my_vote: number; mine: number; replies?: number
+  nickname: string | null; is_admin: boolean
 }
-export interface ForumReply { id: string; body: string; status: string; created_at: number; role: string; mine: number }
+export interface ForumReply { id: string; body: string; status: string; created_at: number; role: string; mine: number; nickname: string | null; is_admin: boolean }
+
+// How an author shows up: the admin badge, or role plus nickname. Never a real name or email.
+export const authorLabel = (a: { role: string; nickname: string | null; is_admin: boolean }) =>
+  a.is_admin ? '🛡️ FocusForge admin' : `${ROLE_LABEL[a.role] ?? ROLE_LABEL.other}${a.nickname ? ` · ${a.nickname}` : ''}`
 export interface PostInput { area: Area; subject: string; kind: Kind; gradeBand: string; title: string; body: string }
 export interface AdminForum {
   posts: { id: string; title: string; body: string; status: string; area: string; created_at: number; email: string | null; reports: number }[]
@@ -52,6 +57,8 @@ export const forumApi = {
   helpful: (id: string) => call<{ voted: boolean; votes: number }>(`/api/forum/${enc(id)}`, 'POST', { action: 'helpful' }),
   report: (id: string, replyId?: string) => call<{ ok: true }>(`/api/forum/${enc(id)}`, 'POST', { action: 'report', replyId }),
   remove: (id: string, replyId?: string) => call<{ ok: true }>(`/api/forum/${enc(id)}`, 'POST', { action: 'delete', replyId }),
+  me: () => call<{ nickname: string | null; isAdmin: boolean; ready: boolean }>('/api/forum/me'),
+  setNickname: (nickname: string) => call<{ nickname: string | null }>('/api/forum/me', 'PUT', { nickname }),
   adminList: () => call<AdminForum>('/api/admin/forum'),
   adminSet: (type: 'post' | 'reply', id: string, status: 'live' | 'hidden') => call<{ ok: true }>('/api/admin/forum', 'PATCH', { type, id, status }),
   adminDelete: (type: 'post' | 'reply', id: string) => call<{ ok: true }>('/api/admin/forum', 'DELETE', { type, id }),
