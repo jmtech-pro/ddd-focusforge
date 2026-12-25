@@ -6,6 +6,8 @@ export interface Env {
   SITE_URL?: string
   RESEND_API_KEY?: string
   PBKDF2_ITER?: string
+  GOOGLE_CLIENT_ID?: string
+  GOOGLE_CLIENT_SECRET?: string
   EMAIL?: { send: (msg: { from: string; to: string; subject: string; text: string; html?: string; headers?: Record<string, string> }) => Promise<unknown> }
 }
 
@@ -99,7 +101,7 @@ export function sessionCookie(token: string, maxAge: number) {
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`
 }
 
-function readCookie(request: Request, name: string) {
+export function readCookie(request: Request, name: string) {
   const header = request.headers.get('Cookie') ?? ''
   for (const part of header.split(';')) {
     const [k, ...v] = part.trim().split('=')

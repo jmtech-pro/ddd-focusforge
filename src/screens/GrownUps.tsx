@@ -157,6 +157,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
           <ul>
             <li>Settings and kids' progress are saved in this browser, on this device only.</li>
             <li>Accounts are optional and for grown-ups only. An account stores the grown-up's email, a scrambled (hashed) password, their role, and whether they want update emails. Nothing about the child is stored on our servers.</li>
+            <li>If a grown-up uses Continue with Google, FocusForge asks Google only for their email address. No contacts, files or profile details.</li>
             <li>No names, photos, locations or voice recordings of children are collected.</li>
             <li>Writing Studio drawings and typed writing stay on this device. Nothing a child writes or draws is sent anywhere. A grown-up can save a picture of it to the device.</li>
             <li>Grown-ups with an account can send ideas and vote on them. An idea stores its text and which account sent it. Only the FocusForge team sees who sent it. Ideas on the public board never show a name or email.</li>

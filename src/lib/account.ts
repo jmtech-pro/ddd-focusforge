@@ -19,7 +19,8 @@ export async function call<T>(path: string, method = 'GET', body?: unknown): Pro
 }
 
 export const accountApi = {
-  me: () => call<{ user: AccountUser | null }>('/api/me'),
+  me: () => call<{ user: AccountUser | null; google?: boolean }>('/api/me'),
+  forgotPassword: (email: string) => call<{ ok: true }>('/api/forgot-password', 'POST', { email }),
   signup: (b: { email: string; password: string; role: string; isAdult: boolean; emailUpdates: boolean }) => call<{ user: AccountUser }>('/api/signup', 'POST', b),
   login: (email: string, password: string) => call<{ user: AccountUser }>('/api/login', 'POST', { email, password }),
   logout: () => call<{ ok: true }>('/api/logout', 'POST', {}),

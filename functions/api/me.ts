@@ -1,9 +1,10 @@
+import { googleReady } from '../_lib/google'
 import { currentUser, errorJson, json, publicUser, sameOriginJson, sessionCookie, type Env } from '../_lib/auth'
 
 // GET: who is logged in. PATCH: change email preferences. DELETE: delete the account and everything tied to it.
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const s = await currentUser(env, request)
-  return json({ user: s ? publicUser(env, s.user) : null })
+  return json({ user: s ? publicUser(env, s.user) : null, google: googleReady(env) })
 }
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {

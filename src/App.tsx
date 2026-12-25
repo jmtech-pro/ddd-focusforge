@@ -31,6 +31,15 @@ function Shell() {
   const [onBreak, setOnBreak] = useState(false)
   const activeSince = useRef(Date.now())
 
+  // Coming back from "Continue with Google": open Grown-ups → Account (still behind the grown-up check).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    if (q.get('account') === '1') {
+      window.history.replaceState(null, '', window.location.pathname)
+      setGate({ name: 'grownups', tab: 'account' })
+    }
+  }, [])
+
   const go = (s: Screen) => {
     stopSpeaking()
     if (s.name === 'grownups' && !unlocked) { setGate(s); return }

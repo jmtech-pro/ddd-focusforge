@@ -6,9 +6,10 @@ export function Account() {
   const [user, setUser] = useState<AccountUser | null | undefined>(undefined)
   const [mode, setMode] = useState<'login' | 'signup'>('signup')
   const [error, setError] = useState('')
+  const [google, setGoogle] = useState(false)
 
   useEffect(() => {
-    accountApi.me().then(r => setUser(r.user)).catch(e => { setUser(null); setError(String(e.message ?? e)) })
+    accountApi.me().then(r => { setUser(r.user); setGoogle(!!r.google) }).catch(e => { setUser(null); setError(String(e.message ?? e)) })
   }, [])
 
   if (user === undefined) return <div className="card"><p>Loading…</p></div>
@@ -20,13 +21,27 @@ export function Account() {
         <button className={mode === 'signup' ? 'on' : ''} onClick={() => { setMode('signup'); setError('') }}>Create account</button>
         <button className={mode === 'login' ? 'on' : ''} onClick={() => { setMode('login'); setError('') }}>Log in</button>
       </div>
-      {mode === 'signup' ? <SignupForm onDone={setUser} error={error} setError={setError} /> : <LoginForm onDone={setUser} error={error} setError={setError} />}
+      {mode === 'signup' ? <SignupForm onDone={setUser} error={error} setError={setError} google={google} /> : <LoginForm onDone={setUser} error={error} setError={setError} google={google} />}
       <p className="sub small">Accounts are for parents, guardians and teachers. Kids play without an account, and their progress stays on this device.</p>
     </div>
   )
 }
 
-function SignupForm({ onDone, error, setError }: { onDone: (u: AccountUser) => void; error: string; setError: (s: string) => void }) {
+type FormProps = { onDone: (u: AccountUser) => void; error: string; setError: (s: string) => void; google: boolean }
+
+function GoogleButton({ href, disabled, note }: { href: string; disabled?: boolean; note?: string }) {
+  return (
+    <div className="google-wrap">
+      <div className="or"><span>or</span></div>
+      {disabled
+        ? <button type="button" className="btn google" disabled>Continue with Google</button>
+        : <a className="btn google" href={href}><span className="g-logo" aria-hidden="true">G</span> Continue with Google</a>}
+      {note && <p className="sub small">{note}</p>}
+    </div>
+  )
+}
+
+function SignupForm({ onDone, error, setError, google }: FormProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -66,14 +81,23 @@ function SignupForm({ onDone, error, setError }: { onDone: (u: AccountUser) => v
       <label className="check"><input type="checkbox" checked={emailUpdates} onChange={e => setEmailUpdates(e.target.checked)} /> Email me when FocusForge gets new features (you can stop any time)</label>
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="btn primary" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
+      {google && (
+        <GoogleButton
+          disabled={!isAdult}
+          href={`/api/auth/google?adult=1&role=${encodeURIComponent(role)}&updates=${emailUpdates ? 1 : 0}`}
+          note={isAdult ? 'No password needed. We only get your email address from Google.' : 'Tick "I am 18 or older" above to use Google.'}
+        />
+      )}
     </form>
   )
 }
 
-function LoginForm({ onDone, error, setError }: { onDone: (u: AccountUser) => void; error: string; setError: (s: string) => void }) {
+function LoginForm({ onDone, error, setError, google }: FormProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
+  const [forgot, setForgot] = useState(false)
+  if (forgot) return <ForgotForm email={email} onBack={() => { setForgot(false); setError('') }} />
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError('')
@@ -88,6 +112,40 @@ function LoginForm({ onDone, error, setError }: { onDone: (u: AccountUser) => vo
       <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} /></label>
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="btn primary" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+      <button type="button" className="link-btn" onClick={() => { setError(''); setForgot(true) }}>Forgot password?</button>
+      {google && <GoogleButton href="/api/auth/google" />}
+    </form>
+  )
+}
+
+function ForgotForm({ email: start, onBack }: { email: string; onBack: () => void }) {
+  const [email, setEmail] = useState(start)
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setError('')
+    setBusy(true)
+    try { await accountApi.forgotPassword(email); setSent(true) }
+    catch (err) { setError((err as Error).message) }
+    finally { setBusy(false) }
+  }
+  if (sent) {
+    return (
+      <div className="form">
+        <p className="ok-note" role="status">If there's a FocusForge account for <strong>{email}</strong>, we just emailed it a link to choose a new password. The link works for one hour. Check spam if you don't see it.</p>
+        <button type="button" className="btn ghost" onClick={onBack}>Back to log in</button>
+      </div>
+    )
+  }
+  return (
+    <form onSubmit={submit} className="form">
+      <p>Enter your account email and we'll send you a link to choose a new password.</p>
+      <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <button className="btn primary" disabled={busy}>{busy ? 'Sending…' : 'Email me a reset link'}</button>
+      <button type="button" className="link-btn" onClick={onBack}>Back to log in</button>
     </form>
   )
 }
