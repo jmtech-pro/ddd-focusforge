@@ -53,7 +53,7 @@ export function Home({ go }: { go: (s: Screen) => void }) {
         <button className="big-tile games" onClick={() => go({ name: 'games' })}>
           <span className="emoji">🎮</span>
           <strong>Games</strong>
-          <small>Word Blaster: hear it, then blast it</small>
+          <small>Rockets, Star Swarm, Maze Muncher, Road Rally</small>
         </button>
         <button className="big-tile famous" onClick={() => go({ name: 'famous' })}>
           <span className="emoji">🌟</span>
