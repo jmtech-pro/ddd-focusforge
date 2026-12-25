@@ -60,6 +60,16 @@ export function Home({ go }: { go: (s: Screen) => void }) {
           <strong>Dyslexic superstars</strong>
           <small>20 amazing people who think like you</small>
         </button>
+        <button className="big-tile future" onClick={() => go({ name: 'grownups', tab: 'forum' })} aria-label="Future idea from teachers, coming soon">
+          <span className="emoji">🍎</span>
+          <strong>Future ideas from teachers</strong>
+          <small>Coming soon · Teachers, share yours!</small>
+        </button>
+        <button className="big-tile future" onClick={() => go({ name: 'grownups', tab: 'forum' })} aria-label="Future idea from teachers, coming soon">
+          <span className="emoji">💡</span>
+          <strong>Future ideas from teachers</strong>
+          <small>Coming soon · Teachers, share yours!</small>
+        </button>
       </div>
 
       <div className="duo-toggle card">
