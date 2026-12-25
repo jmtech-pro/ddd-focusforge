@@ -147,7 +147,7 @@ export function GrownUps({ onHome, initialTab = 'settings' }: { onHome: () => vo
         </div>
       )}
 
-      {tab === 'ideas' && <Requests onNeedAccount={() => setTab('account')} />}
+      {tab === 'ideas' && <Requests onNeedAccount={() => setTab('account')} onForum={() => setTab('forum')} />}
       {tab === 'forum' && <Forum onNeedAccount={() => setTab('account')} />}
 
       {tab === 'account' && <Account />}

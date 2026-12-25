@@ -6,7 +6,7 @@ import {
 } from '../lib/requests'
 
 // Grown-ups suggest features, subjects, courses and content, and vote on ideas that are on the board.
-export function Requests({ onNeedAccount }: { onNeedAccount: () => void }) {
+export function Requests({ onNeedAccount, onForum }: { onNeedAccount: () => void; onForum: () => void }) {
   const [user, setUser] = useState<AccountUser | null | undefined>(undefined)
   const [board, setBoard] = useState<BoardRow[]>([])
   const [mine, setMine] = useState<IdeaRow[]>([])
@@ -37,7 +37,10 @@ export function Requests({ onNeedAccount }: { onNeedAccount: () => void }) {
     <div className="requests">
       <div className="card">
         <h3>💡 Suggest an idea</h3>
-        <p className="sub">Tell us what FocusForge should do next: a new feature, or a subject, class, course or lesson to add, for any grade from K to 12.</p>
+        <p className="sub">
+          Share your ideas under the <button type="button" className="link-btn inline" onClick={onForum}>Teacher forum</button> or let us know privately.
+          Tell us what FocusForge should do next: a new feature, or a subject, class, course or lesson to add, for any grade from K to 12.
+        </p>
         {user === undefined && <p>Loading…</p>}
         {user === null && (
           <div className="row">
