@@ -50,6 +50,11 @@ export function Home({ go }: { go: (s: Screen) => void }) {
           <strong>Writing Studio</strong>
           <small>Write with a mouse, pen or finger</small>
         </button>
+        <button className="big-tile games" onClick={() => go({ name: 'games' })}>
+          <span className="emoji">🎮</span>
+          <strong>Games</strong>
+          <small>Word Blaster: hear it, then blast it</small>
+        </button>
         <button className="big-tile famous" onClick={() => go({ name: 'famous' })}>
           <span className="emoji">🌟</span>
           <strong>Dyslexic superstars</strong>
